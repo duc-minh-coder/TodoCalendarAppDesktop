@@ -6,6 +6,10 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <DebugType>embedded</DebugType>
+    <ApplicationIcon>Assets\AppIcon.ico</ApplicationIcon>
     <DefaultItemExcludes>$(DefaultItemExcludes);dist/**;.sdk/**</DefaultItemExcludes>
   </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="Assets\Logo.png;Assets\AppIcon.ico" />
+  </ItemGroup>
 </Project>
