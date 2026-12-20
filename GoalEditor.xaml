@@ -1,0 +1,42 @@
+<Window x:Class="TodoCalendarApp.GoalEditor"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Width="465" SizeToContent="Height" ResizeMode="NoResize" ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
+        Style="{StaticResource WindowStyle}">
+    <StackPanel Margin="22,17,22,18">
+        <TextBlock x:Name="Heading" FontSize="23" FontWeight="SemiBold"/>
+        <TextBlock Text="Tên mục tiêu" Style="{StaticResource FieldLabel}"/>
+        <TextBox x:Name="GoalTitle" MaxLength="100" AutomationProperties.Name="Tên mục tiêu"/>
+        <TextBlock Text="Mô tả" Style="{StaticResource FieldLabel}"/>
+        <TextBox x:Name="DescriptionInput" Height="56" MaxLength="500" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                 AutomationProperties.Name="Mô tả"/>
+        <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="10"/><ColumnDefinition/></Grid.ColumnDefinitions>
+            <StackPanel>
+                <TextBlock Text="Phạm vi" Style="{StaticResource FieldLabel}"/>
+                <ComboBox x:Name="ScopeInput" DisplayMemberPath="Name" SelectedValuePath="Id" AutomationProperties.Name="Phạm vi"/>
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+                <TextBlock Text="Màu mục tiêu" Style="{StaticResource FieldLabel}"/>
+                <ComboBox x:Name="ColorInput" AutomationProperties.Name="Màu mục tiêu">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal">
+                                <Ellipse Width="9" Height="9" Fill="{Binding Hex}" Margin="0,0,7,0"/>
+                                <TextBlock Text="{Binding Name}"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+            </StackPanel>
+        </Grid>
+        <TextBlock x:Name="ErrorText" Text="Hãy nhập tên mục tiêu." Foreground="{DynamicResource Danger}" Margin="0,8,0,0" Visibility="Collapsed"/>
+        <DockPanel Margin="0,17,0,0">
+            <Button x:Name="DeleteButton" DockPanel.Dock="Left" Content="Xóa mục tiêu" Click="RequestDelete" Foreground="{DynamicResource Danger}"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Hủy" IsCancel="True" Width="74" Margin="0,0,7,0"/>
+                <Button Content="Lưu mục tiêu" IsDefault="True" Click="SaveGoal" Style="{StaticResource PrimaryButton}"/>
+            </StackPanel>
+        </DockPanel>
+    </StackPanel>
+</Window>
